@@ -21,7 +21,7 @@ This was a collaborative group project in which **all tasks were contributed upo
 
 This project models and reasons about challenges in accessing timely medical consultations using **First-Order Predicate Calculus (FOPC)** and **Prolog**. It demonstrates how a real-world community healthcare problem can be formalized into logical predicates and rules, then queried automatically using SWI-Prolog.
 
-> **AI Verification Note:**  
+> **Note:**  
 > The group drafted the problem formulation and predicate calculus statements collaboratively first. AI tools were then used to **confirm and verify** the predicate logic statements we had already discussed, correcting us where we were cumulatively wrong.
 
 ---
