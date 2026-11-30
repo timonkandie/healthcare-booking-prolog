@@ -12,7 +12,7 @@ This was a collaborative group project in which **all tasks were contributed upo
 
 - **Timon Kandie**   *      C026-01-0956/2025*
 - **Pheneas Lazarus**  *    C026-01-0986/2025*
-- **Onesmus**
+- **Onesmus Wambua**
 - **Marion Tenai**     *   C026-01-0806/2024*
 
 ---
