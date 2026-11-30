@@ -118,9 +118,7 @@ P = grace.
 
 ## 10. Explanatory Video
 
-- **Presentation Video:** [`06_Video_Presentation/group_presentation.mp4`](06_Video_Presentation/group_presentation.mp4)
-- **Video Script:** [`06_Video_Presentation/VIDEO_SCRIPT.md`](06_Video_Presentation/VIDEO_SCRIPT.md)
-
+- **Presentation Video:** [`06
 ---
 
 ## 11. Repository Structure
