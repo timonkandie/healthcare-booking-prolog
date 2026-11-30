@@ -13,7 +13,7 @@ This was a collaborative group project in which **all tasks were contributed upo
 |---|---|
 | Timon Kandie | Equal contribution across all project stages |
 | Pheneas Lazarus | Equal contribution across all project stages |
-| Onesmus | Equal contribution across all project stages |
+| Onesmus Wambua | Equal contribution across all project stages |
 | Marion Tenai | Equal contribution across all project stages |
 
 ---
