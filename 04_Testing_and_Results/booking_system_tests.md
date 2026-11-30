@@ -1,6 +1,6 @@
 # Test Queries and Observed Results
 
-All queries below were executed directly in **SWI-Prolog (version 10.0.2, x64-win64)** against [`healthcare_booking_system.pl`](healthcare_booking_system.pl).
+All queries below were executed directly in **SWI-Prolog (version 10.0.2, x64-win64)** against [`../03_Prolog_Implementation/healthcare_booking_system.pl`](../03_Prolog_Implementation/healthcare_booking_system.pl).
 
 ---
 

@@ -1,8 +1,6 @@
 # Healthcare Booking and Consultation System Using Prolog
 
 **Course:** Knowledge Representation and Reasoning  
-**Repository:** `healthcare-booking-prolog`  
-**GitHub URL:** https://github.com/timonkandie/healthcare-booking-prolog  
 **Implementation Language:** Prolog (SWI-Prolog)  
 **Knowledge Representation:** First-Order Predicate Calculus (FOPC)
 
@@ -10,14 +8,12 @@
 
 ## 1. Group Members
 
-See full contribution details in [`06_Group_Information/group_members.md`](06_Group_Information/group_members.md).
+This was a collaborative group project in which **all tasks were contributed upon evenly** by all four members (see [`07_Group_Information/group_members.md`](07_Group_Information/group_members.md)):
 
-- **Timon Kandie** — Repository coordination, Prolog implementation, and testing
-- **Finn** — Research and problem description
-- **Onesmus** — Predicate calculus formalization
-- **Marion** — Predicate calculus review and documentation
-- **Lazarus** — Test queries and supplementary materials
-- **Tenai** — Video script and presentation preparation
+- **Timon Kandie**
+- **Pheneas Lazarus**
+- **Onesmus**
+- **Marion Tenai**
 
 ---
 
@@ -61,28 +57,32 @@ From the group's holiday research assignment, we selected the following communit
 
 ## 6. Predicate Calculus Overview
 
-The formal logical representation defines the universe of discourse (patients, doctors, clinics), base and derived predicates, and quantified FOPC rules such as:
+The formal logical representation defines the universe of discourse, base and derived predicates, and quantified FOPC rules:
 
-- $\forall X \forall Y \, (\text{books}(X, Y) \leftrightarrow \text{patient}(X) \land \text{needsConsultation}(X) \land \text{doctor}(Y) \land \text{available}(Y))$
-- $\forall X \, (\text{delayed}(X) \leftrightarrow \text{needsConsultation}(X) \land \exists Y \, (\text{registered}(X, Y) \land \text{overcrowded}(Y)))$
-
-Full mathematical details and operator explanations are in [`02_Predicate_Calculus/PREDICATE_CALCULUS.md`](02_Predicate_Calculus/PREDICATE_CALCULUS.md).
+- [`02_Predicate_Calculus/medical_access_logic.md`](02_Predicate_Calculus/medical_access_logic.md) — Formal logic for the initial `Medical_Access.pl` model.
+- [`02_Predicate_Calculus/PREDICATE_CALCULUS.md`](02_Predicate_Calculus/PREDICATE_CALCULUS.md) — Full FOPC representation for `healthcare_booking_system.pl`, including:
+  - $\forall X \forall Y \, (\text{books}(X, Y) \leftrightarrow \text{patient}(X) \land \text{needsConsultation}(X) \land \text{doctor}(Y) \land \text{available}(Y))$
+  - $\forall X \, (\text{delayed}(X) \leftrightarrow \text{needsConsultation}(X) \land \exists Y \, (\text{registered}(X, Y) \land \text{overcrowded}(Y)))$
 
 ---
 
 ## 7. Prolog Implementation Overview
 
-The primary Prolog knowledge base is [`03_Prolog_Implementation/healthcare_booking_system.pl`](03_Prolog_Implementation/healthcare_booking_system.pl).
+All Prolog knowledge bases and technical explanations are in [`03_Prolog_Implementation/README.md`](03_Prolog_Implementation/README.md):
 
-- **Facts:** 6 patients, 4 doctors, 3 clinics, consultation requirements, doctor availability, clinic registrations, and overcrowding status.
-- **Rules:** `books/2`, `accept/1`, `delayed/1`, `unaffected/1`, `clinicHasWaiting/1`, `canBeHelped/1`, `unavailable/1`, plus `findall/3` aggregation utilities.
-- **Technical Explanation:** [`03_Prolog_Implementation/implementation_explanation.md`](03_Prolog_Implementation/implementation_explanation.md).
+- [`03_Prolog_Implementation/Medical_Access.pl`](03_Prolog_Implementation/Medical_Access.pl) — Initial resident medical consultation & professional advice model.
+- [`03_Prolog_Implementation/healthcare.pl`](03_Prolog_Implementation/healthcare.pl) — Core booking and overcrowding prototype.
+- [`03_Prolog_Implementation/healthcare_booking_system.pl`](03_Prolog_Implementation/healthcare_booking_system.pl) — Primary integrated knowledge base.
 
 ---
 
 ## 8. Sample Queries and Results
 
-Verified in SWI-Prolog 10.0.2 (full output log in [`03_Prolog_Implementation/test_queries_and_results.md`](03_Prolog_Implementation/test_queries_and_results.md)):
+All three Prolog files were tested in SWI-Prolog 10.0.2, with full outputs documented in `04_Testing_and_Results/`:
+
+- [`04_Testing_and_Results/medical_access_tests.md`](04_Testing_and_Results/medical_access_tests.md)
+- [`04_Testing_and_Results/healthcare_tests.md`](04_Testing_and_Results/healthcare_tests.md)
+- [`04_Testing_and_Results/booking_system_tests.md`](04_Testing_and_Results/booking_system_tests.md)
 
 ```prolog
 ?- books(mary, D).
@@ -108,7 +108,7 @@ P = grace.
 ## 9. How to Run the Program
 
 1. Install [SWI-Prolog](https://www.swi-prolog.org/Download.html).
-2. Navigate to `03_Prolog_Implementation/` and consult the knowledge base:
+2. Run the primary knowledge base:
    ```bash
    swipl 03_Prolog_Implementation/healthcare_booking_system.pl
    ```
@@ -118,8 +118,8 @@ P = grace.
 
 ## 10. Explanatory Video
 
-The five-minute video script is located at [`05_Video_Presentation/VIDEO_SCRIPT.md`](05_Video_Presentation/VIDEO_SCRIPT.md).  
-*(The video file `05_Video_Presentation/group_presentation.mp4` is staged to be uploaded as a separate step.)*
+- **Presentation Video:** [`06_Video_Presentation/group_presentation.mp4`](06_Video_Presentation/group_presentation.mp4)
+- **Video Script:** [`06_Video_Presentation/VIDEO_SCRIPT.md`](06_Video_Presentation/VIDEO_SCRIPT.md)
 
 ---
 
@@ -134,19 +134,32 @@ healthcare-booking-prolog/
 │   └── problem_description.md
 │
 ├── 02_Predicate_Calculus/
-│   └── PREDICATE_CALCULUS.md
+│   ├── PREDICATE_CALCULUS.md
+│   └── medical_access_logic.md
 │
 ├── 03_Prolog_Implementation/
-│   ├── healthcare_booking_system.pl
-│   ├── test_queries_and_results.md
-│   └── implementation_explanation.md
+│   ├── README.md
+│   ├── Medical_Access.pl
+│   ├── healthcare.pl
+│   └── healthcare_booking_system.pl
 │
-├── 04_Supplementary_Materials/
+├── 04_Testing_and_Results/
+│   ├── medical_access_tests.md
+│   ├── healthcare_tests.md
+│   └── booking_system_tests.md
+│
+├── 05_Supplementary_Materials/
+│   ├── README.md
 │   └── screenshots/
+│       ├── medical_access_code.png
+│       ├── medical_access_query_results.png
+│       ├── early_prolog_prototype_and_console.jpeg
+│       └── handwritten_predicate_calculus_notes.jpeg
 │
-├── 05_Video_Presentation/
+├── 06_Video_Presentation/
+│   ├── group_presentation.mp4
 │   └── VIDEO_SCRIPT.md
 │
-└── 06_Group_Information/
+└── 07_Group_Information/
     └── group_members.md
 ```

@@ -5,7 +5,7 @@
 This document formalizes the selected healthcare access problem using **First-Order Predicate Calculus (FOPC)**, establishing the mathematical foundation for the Prolog knowledge base in [`../03_Prolog_Implementation/healthcare_booking_system.pl`](../03_Prolog_Implementation/healthcare_booking_system.pl).
 
 > **Note on AI Assistance:**  
-> The group initially drafted the predicate calculus statements collaboratively on paper (see [`../04_Supplementary_Materials/screenshots/`](../04_Supplementary_Materials/screenshots/)). AI tools were subsequently used to **verify and confirm** the predicate logic statements we had already discussed, correcting us where our cumulative reasoning contained errors (for example, ensuring variables in quantified rules were properly linked across predicates such as patient registration and clinic overcrowding).
+> The group initially drafted the predicate calculus statements collaboratively on paper (see [`../05_Supplementary_Materials/screenshots/`](../05_Supplementary_Materials/screenshots/)). AI tools were subsequently used to **verify and confirm** the predicate logic statements we had already discussed, correcting us where our cumulative reasoning contained errors (for example, ensuring variables in quantified rules were properly linked across predicates such as patient registration and clinic overcrowding).
 
 ---
 
