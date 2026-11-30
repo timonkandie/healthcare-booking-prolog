@@ -1,158 +1,152 @@
-# Healthcare Booking & Consultation System — Prolog Knowledge Base
+# Healthcare Booking and Consultation System Using Prolog
 
-> **Course:** Knowledge Representation & Reasoning  
-> **Problem Domain:** Healthcare Access & Appointment Booking  
-> **Language:** Prolog (SWI-Prolog compatible)
-
----
-
-## Problem Statement
-
-Many residents struggle to access timely medical consultations or professional advice due to:
-
-1. **Overcrowded clinics** — patients wait hours for basic consultations.
-2. **No efficient booking system** — local healthcare businesses (pharmacies, private clinics) lose revenue and frustrate customers.
-3. **Poor resource matching** — patients are not matched to the right specialist or nearest available doctor.
-
-This project models the problem domain using **First-Order Predicate Calculus** and implements the knowledge representation in **Prolog**, enabling automated reasoning about doctor availability, patient-doctor matching, clinic capacity, and intelligent booking recommendations.
+**Course:** Knowledge Representation and Reasoning  
+**Repository:** `healthcare-booking-prolog`  
+**GitHub URL:** https://github.com/timonkandie/healthcare-booking-prolog  
+**Implementation Language:** Prolog (SWI-Prolog)  
+**Knowledge Representation:** First-Order Predicate Calculus (FOPC)
 
 ---
 
-## Project Structure
+## 1. Group Members
 
-```
-├── healthcare_booking_system.pl   # Main Prolog knowledge base
-├── PREDICATE_CALCULUS.md          # Formal predicate calculus description
-├── VIDEO_SCRIPT.md                # 5-minute explanatory video script
-├── README.md                      # This file
-└── screenshots/                   # Query result screenshots (if any)
-```
+See full contribution details in [`06_Group_Information/group_members.md`](06_Group_Information/group_members.md).
 
----
-
-## Knowledge Representation Overview
-
-### Entities (Facts)
-
-| Entity | Predicate | Example |
-|--------|-----------|---------|
-| Patients | `patient(Name, Age, Location)` | `patient(mary, 32, nairobi)` |
-| Doctors | `doctor(Name, Specialization, Clinic)` | `doctor(dr_olive, general_practice, city_clinic)` |
-| Clinics | `clinic(Name, Location, Capacity)` | `clinic(city_clinic, nairobi, 50)` |
-| Pharmacies | `pharmacy(Name, Location)` | `pharmacy(wellness_pharmacy, nairobi)` |
-
-### Relationships (Rules)
-
-| Rule | Purpose |
-|------|---------|
-| `overcrowded(Clinic)` | Clinic's patient count ≥ capacity |
-| `experiences_delay(Patient)` | Patient's local clinic is overcrowded |
-| `suitable_doctor(Patient, Doctor)` | Doctor's specialization treats the patient's condition |
-| `can_book(Patient, Doctor, Day, Slot)` | Patient can book an open slot with a suitable doctor |
-| `recommend_doctor(Patient, Doctor, Day, Slot)` | Recommends a local, available, suitable doctor |
-| `needs_referral(Patient)` | Patient needs specialist care beyond general practice |
-| `alternative_clinic(Patient, Clinic)` | Finds non-overcrowded clinics |
-| `nearby_pharmacy(Patient, Pharmacy)` | Finds pharmacies in the patient's location |
-| `is_emergency(Patient)` | Identifies emergency cases for prioritization |
-| `underserved(Location)` | All clinics in a location are overcrowded |
+- **Timon Kandie** — Repository coordination, Prolog implementation, and testing
+- **Finn** — Research and problem description
+- **Onesmus** — Predicate calculus formalization
+- **Marion** — Predicate calculus review and documentation
+- **Lazarus** — Test queries and supplementary materials
+- **Tenai** — Video script and presentation preparation
 
 ---
 
-## How to Run
+## 2. Project Introduction
 
-### Prerequisites
+This project models and reasons about challenges in accessing timely medical consultations using **First-Order Predicate Calculus (FOPC)** and **Prolog**. It demonstrates how a real-world community healthcare problem can be formalized into logical predicates and rules, then queried automatically using SWI-Prolog.
 
-- [SWI-Prolog](https://www.swi-prolog.org/Download.html) installed on your system.
+> **AI Verification Note:**  
+> The group drafted the problem formulation and predicate calculus statements collaboratively first. AI tools were then used to **confirm and verify** the predicate logic statements we had already discussed, correcting us where we were cumulatively wrong.
 
-### Running the Knowledge Base
+---
 
-```bash
-# Open SWI-Prolog with the knowledge base
-swipl healthcare_booking_system.pl
-```
+## 3. Background & Problem Statement
 
-### Sample Queries
+From the group's holiday research assignment, we selected the following community healthcare access problem:
+
+- **Delayed Access:** Many residents struggle to access timely medical consultations or professional advice.
+- **Overcrowded Clinics:** Local clinics are often overcrowded, requiring patients to wait for hours even for basic consultations.
+- **Inefficient Booking:** Small local healthcare providers (private clinics and pharmacies) lack efficient systems for managing bookings, leading to lost revenue and frustrated customers.
+
+---
+
+## 4. Project Objectives
+
+1. Identify and describe the healthcare access problem from the group's holiday research.
+2. Translate the problem into First-Order Predicate Calculus.
+3. Define the relevant entities, predicates, facts, and logical relationships.
+4. Implement the knowledge representation in Prolog.
+5. Develop rules to reason about patient bookings, doctor availability, and consultation delays.
+6. Test the implementation using SWI-Prolog queries and document the results.
+7. Present the completed project in a five-minute explanatory video.
+
+---
+
+## 5. Two Related Aspects of the Problem
+
+1. **Patient Access and Consultation Booking:** Models patients needing consultations (`needsConsultation/1`), available doctors (`available/1`), and the conditions under which a patient can book a doctor (`books/2`, `accept/1`).
+2. **Clinic Overcrowding and Consultation Delays:** Models patient clinic registration (`registered/2`), clinic overcrowding (`overcrowded/1`), and the resulting consultation delays (`delayed/1`, `unaffected/1`).
+
+---
+
+## 6. Predicate Calculus Overview
+
+The formal logical representation defines the universe of discourse (patients, doctors, clinics), base and derived predicates, and quantified FOPC rules such as:
+
+- $\forall X \forall Y \, (\text{books}(X, Y) \leftrightarrow \text{patient}(X) \land \text{needsConsultation}(X) \land \text{doctor}(Y) \land \text{available}(Y))$
+- $\forall X \, (\text{delayed}(X) \leftrightarrow \text{needsConsultation}(X) \land \exists Y \, (\text{registered}(X, Y) \land \text{overcrowded}(Y)))$
+
+Full mathematical details and operator explanations are in [`02_Predicate_Calculus/PREDICATE_CALCULUS.md`](02_Predicate_Calculus/PREDICATE_CALCULUS.md).
+
+---
+
+## 7. Prolog Implementation Overview
+
+The primary Prolog knowledge base is [`03_Prolog_Implementation/healthcare_booking_system.pl`](03_Prolog_Implementation/healthcare_booking_system.pl).
+
+- **Facts:** 6 patients, 4 doctors, 3 clinics, consultation requirements, doctor availability, clinic registrations, and overcrowding status.
+- **Rules:** `books/2`, `accept/1`, `delayed/1`, `unaffected/1`, `clinicHasWaiting/1`, `canBeHelped/1`, `unavailable/1`, plus `findall/3` aggregation utilities.
+- **Technical Explanation:** [`03_Prolog_Implementation/implementation_explanation.md`](03_Prolog_Implementation/implementation_explanation.md).
+
+---
+
+## 8. Sample Queries and Results
+
+Verified in SWI-Prolog 10.0.2 (full output log in [`03_Prolog_Implementation/test_queries_and_results.md`](03_Prolog_Implementation/test_queries_and_results.md)):
 
 ```prolog
-% 1. Check if a clinic is overcrowded
-?- overcrowded(city_clinic).
-% Expected: true
+?- books(mary, D).
+D = dr_olive ;
+D = dr_peter ;
+D = dr_kim.
 
-% 2. Find patients experiencing delays
-?- experiences_delay(X).
-% Expected: X = mary ; X = nick ; X = brian ; X = ruth
+?- books(alice, D).
+false.
 
-% 3. Find the right doctor for a patient
-?- suitable_doctor(james, Doctor).
-% Expected: Doctor = dr_peter
+?- delayed(P).
+P = mary ;
+P = james ;
+P = nick.
 
-% 4. Find available booking slots
-?- can_book(nick, Doctor, Day, TimeSlot).
-% Expected: Doctor = dr_olive, Day = wednesday, TimeSlot = morning ; ...
-
-% 5. Get doctor recommendations for a patient
-?- recommend_doctor(brian, Doctor, Day, TimeSlot).
-
-% 6. Check if a patient needs a specialist referral
-?- needs_referral(james).
-% Expected: true
-
-% 7. Find alternative (non-overcrowded) clinics
-?- alternative_clinic(mary, Clinic).
-
-% 8. Find nearby pharmacies
-?- nearby_pharmacy(mary, Pharmacy).
-% Expected: Pharmacy = wellness_pharmacy
-
-% 9. Check for emergency patients
-?- is_emergency(brian).
-% Expected: true
-
-% 10. Identify underserved locations
-?- underserved(Location).
-
-% 11. Get all delayed patients as a list
-?- all_delayed_patients(Patients).
-
-% 12. Find all overcrowded clinics
-?- all_overcrowded_clinics(Clinics).
+?- unaffected(P).
+P = brian ;
+P = grace.
 ```
 
 ---
 
-## Predicate Calculus Formalization
+## 9. How to Run the Program
 
-The full formal description using First-Order Predicate Calculus is documented in [`PREDICATE_CALCULUS.md`](PREDICATE_CALCULUS.md). It includes:
-
-- Universe of Discourse
-- Predicate definitions with arities
-- Formal rules using quantifiers (∀, ∃), logical connectives (∧, ∨, ¬, ↔), and their mapping to Prolog.
-
----
-
-## Video Explanation
-
-A 5-minute explanatory video script is available in [`VIDEO_SCRIPT.md`](VIDEO_SCRIPT.md). The video covers:
-
-1. The problem statement
-2. Predicate calculus formalization
-3. Prolog implementation walkthrough
-4. Live query demonstrations
-5. Conclusions and practical applications
+1. Install [SWI-Prolog](https://www.swi-prolog.org/Download.html).
+2. Navigate to `03_Prolog_Implementation/` and consult the knowledge base:
+   ```bash
+   swipl 03_Prolog_Implementation/healthcare_booking_system.pl
+   ```
+3. Run any query at the `?-` prompt (e.g., `?- delayed(P).` or `?- allCanBook(L).`).
 
 ---
 
-## Key Concepts Demonstrated
+## 10. Explanatory Video
 
-- **Knowledge Representation** using facts and rules
-- **First-Order Predicate Calculus** to formalize real-world problems
-- **Prolog inference engine** for automated reasoning
-- **Negation as failure** (`\+`) for closed-world assumption
-- **Unification and backtracking** for flexible queries
-- **`findall/3`** for aggregation queries
+The five-minute video script is located at [`05_Video_Presentation/VIDEO_SCRIPT.md`](05_Video_Presentation/VIDEO_SCRIPT.md).  
+*(The video file `05_Video_Presentation/group_presentation.mp4` is staged to be uploaded as a separate step.)*
 
 ---
 
-## License
+## 11. Repository Structure
 
-This project is created for academic purposes as part of the Knowledge Representation & Reasoning course.
+```text
+healthcare-booking-prolog/
+│
+├── README.md
+│
+├── 01_Research/
+│   └── problem_description.md
+│
+├── 02_Predicate_Calculus/
+│   └── PREDICATE_CALCULUS.md
+│
+├── 03_Prolog_Implementation/
+│   ├── healthcare_booking_system.pl
+│   ├── test_queries_and_results.md
+│   └── implementation_explanation.md
+│
+├── 04_Supplementary_Materials/
+│   └── screenshots/
+│
+├── 05_Video_Presentation/
+│   └── VIDEO_SCRIPT.md
+│
+└── 06_Group_Information/
+    └── group_members.md
+```
